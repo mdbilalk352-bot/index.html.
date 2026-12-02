@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thekedar – Construction & Home Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ee;--card:#fff;--ink:#14213d;--mut:#5b6678;--line:#d9ddd9;--acc:#f2a100;--acc-ink:#14213d;--ok:#1b7f4b;--okbg:#dff3e7;--bad:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151f;--card:#1a2233;--ink:#eef1f6;--mut:#9aa5b8;--line:#2b3550;--acc:#f2a100;--acc-ink:#14213d;--ok:#5fd394;--okbg:#14352446;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:#10151f;--card:#1a2233;--ink:#eef1f6;--mut:#9aa5b8;--line:#2b3550;--ok:#5fd394;--okbg:#14352446;--bad:#ff8a80}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Mukta,system-ui,sans-serif}
+#app{max-width:520px;margin:0 auto;padding:0 14px 90px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:12px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.2px}h1 small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+h2{font-size:18px;margin:18px 0 8px}h3{margin:0;font-size:16px}
+.row{display:flex;gap:8px;align-items:center}.sp{justify-content:space-between}.wrap{flex-wrap:wrap}.mut{color:var(--mut);font-size:14px}
+button,select,input,textarea{font:inherit;color:var(--ink)}
+.btn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer;min-height:44px}
+.btn.alt{background:transparent;border:2px solid var(--ink)}.btn.sm{padding:6px 12px;min-height:34px;font-size:14px}.btn.full{width:100%}
+.btn.ok{background:var(--ok);color:#fff}.btn:focus-visible,.chip:focus-visible,.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.seg{display:flex;border:2px solid var(--ink);border-radius:9px;overflow:hidden}.seg button{background:none;border:0;padding:4px 10px;font-weight:600;cursor:pointer}.seg .on{background:var(--ink);color:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.card.sel{border:2px solid var(--acc);box-shadow:0 0 0 3px #f2a10033}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center;cursor:pointer;font-weight:600}
+.cat b{display:block;font-size:30px;line-height:1.2}.cat span{display:block;font-size:13px;color:var(--mut);font-weight:400}
+.badge{display:inline-block;background:var(--okbg);color:var(--ok);font-weight:800;font-size:12px;border-radius:6px;padding:2px 8px}
+.badge.y{background:var(--acc);color:var(--acc-ink)}.badge.r{background:#b3261e22;color:var(--bad)}
+.price{font-size:22px;font-weight:800}.strike{text-decoration:line-through;color:var(--mut);font-size:14px;font-weight:400}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;min-width:44px;min-height:44px}.chip.on{border-color:var(--acc);background:var(--acc);color:var(--acc-ink)}
+.step{display:flex;gap:0;margin:12px 0 4px}.step i{flex:1;height:6px;background:var(--line);margin-right:3px;border-radius:3px}.step i.on{background:var(--ok)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav div{max-width:520px;width:100%;display:flex}nav button{flex:1;background:none;border:0;padding:10px 4px;font-weight:600;font-size:13px;cursor:pointer;color:var(--mut)}nav button.on{color:var(--ink);box-shadow:inset 0 3px var(--acc)}nav b{display:block;font-size:20px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.tab{border:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:7px 14px;font-weight:600;white-space:nowrap;cursor:pointer}.tab.on{background:var(--ink);color:var(--bg)}
+.msg{max-width:82%;padding:8px 12px;border-radius:12px;margin:6px 0;background:var(--line)}.msg.me{margin-left:auto;background:var(--acc);color:var(--acc-ink)}
+.wk{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.wk input{width:auto;min-height:0}
+.modal{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}.modal>div{background:var(--bg);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:16px;max-height:90%;overflow:auto}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:30;font-weight:600}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{padding:6px;text-align:left;font-size:14px}
+</style></head><body><div id="app"></div>
+<script>
+const K='thekedar_v1';
+const seed=()=>({cities:[['Delhi',1],['Mumbai',1],['Lucknow',1],['Jaipur',1],['Pune',1],['Patna',0]].map(([n,on])=>({n,on})),
+svc:[{id:'mason',i:'🧱',en:'Masonry (Rajmistri)',hi:'राजमिस्त्री (चिनाई)',rate:900},{id:'plumb',i:'🚰',en:'Plumbing',hi:'प्लंबर',rate:700},{id:'elec',i:'💡',en:'Electrician',hi:'इलेक्ट्रीशियन',rate:750},{id:'paint',i:'🎨',en:'Painting',hi:'पेंटिंग',rate:650},{id:'carp',i:'🪚',en:'Carpentry',hi:'बढ़ई',rate:800},{id:'lab',i:'👷',en:'Labour',hi:'मज़दूर',rate:500}],
+tiers:[{id:'std',en:'Standard Team',hi:'स्टैंडर्ड टीम',m:1,de:'Trained workers, you supply materials',dh:'प्रशिक्षित कारीगर, सामान आपका'},{id:'exp',en:'Experienced Team',hi:'अनुभवी टीम',m:1.3,de:'5+ years, own tools, finer finish',dh:'5+ साल का अनुभव, अपने औज़ार'},{id:'full',en:'Full Project Crew',hi:'पूरी प्रोजेक्ट क्रू',m:1.6,de:'Supervisor + crew, work planned end to end',dh:'सुपरवाइज़र + क्रू, पूरा काम प्लान'}],
+disc:[{min:4,pct:10},{min:7,pct:15},{min:10,pct:20}],
+workers:[['Ramesh Yadav','mason','98100 11111'],['Sunil Kumar','mason','98100 22222'],['Imran Ali','mason','98100 33333'],['Deepak Singh','mason','98100 44444'],['Mohan Lal','plumb','98100 55555'],['Raju Verma','elec','98100 66666'],['Anil Gupta','elec','98100 77777'],['Pappu Das','paint','98100 88888'],['Shyam Sahu','carp','98100 99999'],['Vijay Pal','lab','98200 11111'],['Kallu Ram','lab','98200 22222'],['Bablu Khan','lab','98200 33333']].map((w,i)=>({id:i+1,name:w[0],skill:w[1],phone:w[2],free:1})),
+orders:[],quotes:[],nid:100,admin:{pw:'admin123',wa:''}});
+let D;try{D=JSON.parse(localStorage.getItem(K))}catch(e){}D=D||seed();D.admin=D.admin||{pw:'admin123',wa:''};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
+const S={role:'c',tab:'home',lang:'en',city:null,q:'',svc:null,f:{tier:'std',n:2,days:1,date:''},modal:null,oq:null,at:'orders'};
+const L=(a,b)=>S.lang==='hi'?b:a,$=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const sv=id=>D.svc.find(s=>s.id===id),nm=s=>L(s.en,s.hi);
+const dpct=n=>D.disc.filter(d=>n>=d.min).reduce((a,d)=>Math.max(a,d.pct),0);
+const calc=(sid,tid,n,days)=>{const t=D.tiers.find(x=>x.id===tid),r=sv(sid).rate*t.m,g=r*n*days,p=dpct(n);return{r,g,p,tot:g*(1-p/100)}};
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+function wa(t){const n=(D.admin.wa||'').replace(/\D/g,'');return n?`https://wa.me/${n}?text=${encodeURIComponent(t)}`:''}
+function notify(t){S.modal='wa';S.wt=t;render()}
+const ST=['pending','approved','progress','done'],STL={pending:['Awaiting approval','अनुमोदन बाकी'],approved:['Team assigned','टीम तय'],progress:['Work in progress','काम जारी'],done:['Completed','पूरा हुआ']};
+
+function render(){
+ const cu=S.role==='c';
+ $('app').innerHTML=`<header><h1>🏗️ Thekedar<small>${L('Trusted teams, one contractor','एक ठेकेदार, भरोसेमंद टीम')}</small></h1>
+ <div class="row"><div class="seg"><button class="${S.lang==='en'?'on':''}" onclick="S.lang='en';render()">EN</button><button class="${S.lang==='hi'?'on':''}" onclick="S.lang='hi';render()">हिं</button></div>
+ <button class="btn sm alt" onclick="swRole()">${cu?L('Admin','एडमिन'):L('Customer','ग्राहक')}</button></div></header>`+(cu?cust():admin())+(cu?`<nav><div>${[['home','🏠',L('Home','होम')],['book','📋',L('Bookings','बुकिंग')],['quote','💬',L('Quotes','कोट')]].map(([k,i,l])=>`<button class="${S.tab===k?'on':''}" onclick="S.tab='${k}';S.svc=null;S.oq=null;render()"><b>${i}</b>${l}</button>`).join('')}</div></nav>`:'')+(S.modal?modal():'');
+}
+function swRole(){if(S.role==='c'){if(prompt(L('Admin password (default: admin123)','एडमिन पासवर्ड (डिफ़ॉल्ट: admin123)'))!==D.admin.pw)return toast(L('Wrong password','गलत पासवर्ड'));S.role='a'}else S.role='c';S.oq=null;render()}
+
+/* ---------- CUSTOMER ---------- */
+function grid(){const q=S.q.toLowerCase();const l=D.svc.filter(s=>(s.en+s.hi).toLowerCase().includes(q));return l.length?l.map(s=>`<div class="cat" role="button" tabindex="0" onclick="S.svc='${s.id}';render()"><b>${s.i}</b>${nm(s)}<span>${L('from','शुरू')} ${inr(s.rate)}/${L('day','दिन')}</span></div>`).join(''):`<p class="mut">${L('No service found. Try “mason” or “plumber”.','कोई सेवा नहीं मिली। “mason” या “plumber” खोजें।')}</p>`}
+function cust(){
+ if(S.tab==='book')return custBook();if(S.tab==='quote')return custQuote();
+ if(S.svc)return svcPage();
+ const cs=D.cities.filter(c=>c.on);
+ return`<label>${L('Your city','आपका शहर')}</label><select onchange="S.city=this.value;render()"><option value="">${L('Select city','शहर चुनें')}</option>${cs.map(c=>`<option ${S.city===c.n?'selected':''}>${c.n}</option>`).join('')}</select>
+ ${S.city?`<input style="margin-top:10px" placeholder="${L('Search: electrician, mason…','खोजें: इलेक्ट्रीशियन, राजमिस्त्री…')}" value="${esc(S.q)}" oninput="S.q=this.value;$('grid').innerHTML=grid()">
+ <div class="card row" style="background:var(--okbg);border-color:var(--ok)"><span style="font-size:24px">🎁</span><div><b>${L('Book 4+ workers, get 10% off','4+ कारीगर बुक करें, 10% छूट')}</b><div class="mut">${L('Up to 20% off for 10+ workers','10+ कारीगरों पर 20% तक छूट')}</div></div></div>
+ <h2>${L('Services in','सेवाएँ –')} ${S.city}</h2><div class="grid" id="grid">${grid()}</div>`
+ :`<div class="card"><h3>${L('Choose your city to see services','सेवाएँ देखने के लिए शहर चुनें')}</h3><p class="mut">${L('Rates are fixed by our contractor and the same for everyone in your city.','रेट हमारे ठेकेदार तय करते हैं, शहर में सबके लिए समान।')}</p></div>`}`}
+function svcPage(){
+ const s=sv(S.svc),f=S.f,minD=new Date().toISOString().slice(0,10);
+ const c=calc(s.id,f.tier,f.n,f.days);
+ return`<button class="btn sm alt" onclick="S.svc=null;render()">← ${L('Back','वापस')}</button>
+ <h2>${s.i} ${nm(s)} · ${S.city||''}</h2>
+ ${D.tiers.map(t=>{const r=s.rate*t.m;return`<div class="card ${f.tier===t.id?'sel':''}" role="button" tabindex="0" onclick="S.f.tier='${t.id}';render()"><div class="row sp"><h3>${L(t.en,t.hi)}</h3><div class="price">${inr(r)}<span class="mut">/${L('worker/day','कारीगर/दिन')}</span></div></div><div class="mut">${L(t.de,t.dh)}</div>${f.n>=4?`<span class="badge">${dpct(f.n)}% ${L('OFF applied','छूट लागू')}</span>`:`<span class="badge y">${L('4+ workers: 10% off','4+ पर 10% छूट')}</span>`}</div>`}).join('')}
+ <label>${L('Team size','टीम का आकार')}</label>
+ <div class="row wrap">${[1,2,4,6,8,10].map(n=>`<button class="chip ${f.n===n?'on':''}" onclick="S.f.n=${n};render()">${n===10?'10':n}</button>`).join('')}
+ <button class="chip" aria-label="minus" onclick="S.f.n=Math.max(1,S.f.n-1);render()">−</button><b>${f.n}${f.n>=10?'+':''}</b><button class="chip" aria-label="plus" onclick="S.f.n=Math.min(50,S.f.n+1);render()">+</button></div>
+ <div class="row"><div style="flex:1"><label>${L('Days','दिन')}</label><select onchange="S.f.days=+this.value;render()">${[1,2,3,5,7,10,15,30].map(d=>`<option ${f.days===d?'selected':''}>${d}</option>`).join('')}</select></div>
+ <div style="flex:1"><label>${L('Start date','शुरू की तारीख')}</label><input type="date" min="${minD}" value="${f.date}" onchange="S.f.date=this.value"></div></div>
+ <div class="card"><div class="row sp mut"><span>${f.n} × ${inr(c.r)} × ${f.days} ${L('day(s)','दिन')}</span>${c.p?`<span class="strike">${inr(c.g)}</span>`:''}</div>
+ ${c.p?`<div class="row sp"><span class="badge">${L('Bulk discount','बल्क छूट')} ${c.p}%</span><span class="badge">−${inr(c.g-c.tot)}</span></div>`:''}
+ <div class="row sp"><b>${L('Total','कुल')}</b><span class="price">${inr(c.tot)}</span></div></div>
+ <button class="btn full" onclick="book()">${L('Book this team','टीम बुक करें')}</button>
+ <button class="btn full alt" style="margin-top:8px" onclick="S.modal='bargain';render()">🤝 ${L('Request Custom Rate / Bargain with Contractor','कस्टम रेट / ठेकेदार से मोल-भाव')}</button>
+ <p class="mut">${L('Workers are assigned by our contractor after approval. You will see their details here.','मंज़ूरी के बाद ठेकेदार कारीगर तय करेंगे। विवरण यहीं दिखेगा।')}</p>`}
+function book(){
+ if(!S.city)return toast(L('Select a city first','पहले शहर चुनें'));
+ if(!S.f.date)return toast(L('Pick a start date','तारीख चुनें'));
+ const c=calc(S.svc,S.f.tier,S.f.n,S.f.days);
+ D.orders.unshift({id:D.nid++,svc:S.svc,tier:S.f.tier,n:S.f.n,days:S.f.days,date:S.f.date,city:S.city,total:c.tot,st:'pending',team:[],custom:0});
+ const o=D.orders[0];save();S.svc=null;S.tab='book';notify(`🆕 New booking #${o.id}\n${sv(o.svc).en} | ${S.city}\nWorkers: ${o.n} x ${o.days} din\nStart: ${o.date}\nTotal: ${inr(o.total)}`);
+}
+function modal(){if(S.modal==='wa'){const u=wa(S.wt);return`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div><h2 style="margin-top:0">✅ ${L('Request saved','अनुरोध सेव हुआ')}</h2><p class="mut">${L('Tap below so the contractor gets it instantly on WhatsApp.','नीचे दबाएँ ताकि ठेकेदार को WhatsApp पर तुरंत मिले।')}</p>${u?`<a class="btn full" style="display:block;text-align:center;text-decoration:none;padding-top:12px" href="${u}" target="_blank" rel="noopener">💬 ${L('Send on WhatsApp','WhatsApp पर भेजें')}</a>`:`<p class="mut">${L('Contractor WhatsApp number not set yet (Admin → Settings).','ठेकेदार का WhatsApp नंबर सेट नहीं है (एडमिन → सेटिंग)।')}</p>`}<button class="btn alt full" style="margin-top:8px" onclick="S.modal=null;render()">${L('Close','बंद करें')}</button></div></div>`}return`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div><h2 style="margin-top:0">🤝 ${L('Bargain with Contractor','ठेकेदार से मोल-भाव')}</h2>
+ <p class="mut">${nm(sv(S.svc))} · ${S.f.n} ${L('workers','कारीगर')} · ${S.f.days} ${L('days','दिन')} · ${L('listed','लिस्ट')} ${inr(calc(S.svc,S.f.tier,S.f.n,S.f.days).tot)}</p>
+ <label>${L('Your budget (₹)','आपका बजट (₹)')}</label><input id="qb" type="number" inputmode="numeric" placeholder="e.g. 12000">
+ <label>${L('Project details','काम का विवरण')}</label><textarea id="qn" rows="3" placeholder="${L('e.g. 2 room painting, 3 BHK, Lucknow','जैसे 3 BHK की पेंटिंग')}"></textarea>
+ <button class="btn full" style="margin-top:12px" onclick="sendQ()">${L('Send to Contractor','ठेकेदार को भेजें')}</button></div></div>`}
+function sendQ(){
+ const b=+$('qb').value,n=$('qn').value.trim();if(!b||!n)return toast(L('Add budget and details','बजट और विवरण भरें'));
+ D.quotes.unshift({id:D.nid++,svc:S.svc,n:S.f.n,days:S.f.days,tier:S.f.tier,city:S.city||'—',date:S.f.date,budget:b,st:'open',offer:0,msgs:[{f:'c',t:`${L('Budget','बजट')} ${inr(b)}. ${n}`}]});
+ const q=D.quotes[0];save();S.svc=null;S.tab='quote';notify(`💬 Bargain request #${q.id}\n${sv(q.svc).en} | ${q.city}\nWorkers: ${q.n} x ${q.days} din\nBudget: ${inr(q.budget)}\nDetails: ${n}`);
+}
+function track(o){const i=ST.indexOf(o.st);return`<div class="step">${ST.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><div class="row sp"><b>${L(...STL[o.st])}</b><span class="mut">${L('Step','चरण')} ${i+1}/4</span></div>`}
+function custBook(){
+ return`<h2>${L('My bookings','मेरी बुकिंग')}</h2>`+(D.orders.length?D.orders.map(o=>`<div class="card"><div class="row sp"><h3>${sv(o.svc).i} ${nm(sv(o.svc))}</h3><span class="price" style="font-size:18px">${inr(o.total)}</span></div>
+ <div class="mut">${o.n} ${L('workers','कारीगर')} · ${o.days} ${L('days','दिन')} · ${o.date} · ${o.city} ${o.custom?'<span class="badge">'+L('Custom rate','कस्टम रेट')+'</span>':''}</div>${track(o)}
+ ${o.team.length?`<h3 style="margin-top:10px">${L('Your team','आपकी टीम')}</h3>${o.team.map(id=>{const w=D.workers.find(x=>x.id===id);return`<div class="wk"><span>👷</span><div><b>${esc(w.name)}</b><div class="mut">${nm(sv(w.skill))} · <a href="tel:${w.phone.replace(/ /g,'')}" style="color:inherit">${w.phone}</a></div></div></div>`}).join('')}`:`<p class="mut">${L('Team details appear once the contractor approves.','ठेकेदार की मंज़ूरी के बाद टीम दिखेगी।')}</p>`}</div>`).join(''):`<div class="card mut">${L('No bookings yet. Pick a service on Home.','अभी कोई बुकिंग नहीं। होम से सेवा चुनें।')}</div>`)}
+function chat(q,me){return`<div class="card">${q.msgs.map(m=>`<div class="msg ${m.f===me?'me':''}">${esc(m.t)}</div>`).join('')}
+ ${q.offer&&q.st==='offered'?`<div class="card" style="background:var(--okbg)"><b>${L('Contractor offer','ठेकेदार का ऑफ़र')}: ${inr(q.offer)}</b><div class="mut">pay.thekedar.app/q${q.id}</div>${me==='c'?`<button class="btn ok full" style="margin-top:8px" onclick="accept(${q.id})">${L('Accept & book','मंज़ूर करें और बुक करें')}</button>`:''}</div>`:''}
+ ${q.st==='accepted'?`<span class="badge">${L('Accepted – booked','मंज़ूर – बुक हुआ')}</span>`:`<div class="row" style="margin-top:8px"><input id="cm" placeholder="${L('Type a message','संदेश लिखें')}"><button class="btn sm" onclick="say(${q.id},'${me}')">${L('Send','भेजें')}</button></div>`}</div>`}
+function say(id,me){const q=D.quotes.find(x=>x.id===id),t=$('cm').value.trim();if(!t)return;q.msgs.push({f:me,t});save();render()}
+function accept(id){const q=D.quotes.find(x=>x.id===id);q.st='accepted';D.orders.unshift({id:D.nid++,svc:q.svc,tier:q.tier,n:q.n,days:q.days,date:q.date||'—',city:q.city,total:q.offer,st:'pending',team:[],custom:1});save();S.tab='book';notify(`✅ Offer accepted (quote #${q.id})\n${sv(q.svc).en} | ${q.city}\nAgreed: ${inr(q.offer)}`)}
+function custQuote(){
+ if(S.oq){const q=D.quotes.find(x=>x.id===S.oq);return`<button class="btn sm alt" onclick="S.oq=null;render()">← ${L('Back','वापस')}</button><h2>${nm(sv(q.svc))} · ${q.n} ${L('workers','कारीगर')}</h2>${chat(q,'c')}`}
+ return`<h2>${L('My quote requests','मेरे कोट अनुरोध')}</h2>`+(D.quotes.length?D.quotes.map(q=>`<div class="card" role="button" tabindex="0" onclick="S.oq=${q.id};render()"><div class="row sp"><h3>${sv(q.svc).i} ${nm(sv(q.svc))}</h3><span class="badge ${q.st==='offered'?'y':''}">${q.st==='offered'?L('Offer ready','ऑफ़र आया'):q.st==='accepted'?L('Booked','बुक'):L('Waiting','इंतज़ार')}</span></div><div class="mut">${q.n} ${L('workers','कारीगर')} · ${L('budget','बजट')} ${inr(q.budget)}</div></div>`).join(''):`<div class="card mut">${L('Use “Bargain with Contractor” on any service.','किसी भी सेवा पर “मोल-भाव” बटन दबाएँ।')}</div>`)}
+
+/* ---------- ADMIN ---------- */
+function admin(){
+ const T=[['orders',L('Orders','ऑर्डर')],['quotes',L('Quote inbox','कोट इनबॉक्स')],['rates',L('Rates & discounts','रेट और छूट')],['workers',L('Workers','कारीगर')],['cities',L('Cities','शहर')],['set',L('Settings','सेटिंग')]];
+ const pend=D.orders.filter(o=>o.st==='pending').length,openq=D.quotes.filter(q=>q.st==='open').length;
+ return`<div class="row"><div class="card" style="flex:1;margin:4px 0"><b class="price">${pend}</b><div class="mut">${L('Pending','पेंडिंग')}</div></div><div class="card" style="flex:1;margin:4px 0"><b class="price">${openq}</b><div class="mut">${L('New quotes','नए कोट')}</div></div><div class="card" style="flex:1;margin:4px 0"><b class="price">${D.workers.filter(w=>w.free).length}</b><div class="mut">${L('Free workers','खाली कारीगर')}</div></div></div>
+ <div class="tabs">${T.map(([k,l])=>`<button class="tab ${S.at===k?'on':''}" onclick="S.at='${k}';S.oq=null;render()">${l}</button>`).join('')}</div>`+aTab()}
+function aTab(){return({orders:aOrders,quotes:aQuotes,rates:aRates,workers:aWorkers,cities:aCities,set:aSet})[S.at]()}
+function aOrders(){
+ if(!D.orders.length)return`<div class="card mut">${L('No orders yet. Book as a customer to see them here.','अभी कोई ऑर्डर नहीं। ग्राहक बनकर बुक करें।')}</div>`;
+ return D.orders.map(o=>{const pool=D.workers.filter(w=>w.skill===o.svc&&(w.free||o.team.includes(w.id)));
+ return`<div class="card"><div class="row sp"><h3>#${o.id} ${sv(o.svc).i} ${nm(sv(o.svc))}</h3><b>${inr(o.total)}</b></div>
+ <div class="mut">${o.city} · ${o.date} · ${o.n} ${L('workers','कारीगर')} × ${o.days}d · ${L(...STL[o.st])} ${o.custom?'· '+L('custom rate','कस्टम रेट'):''}</div>
+ ${o.st==='pending'?`<h3 style="margin-top:10px">${L('Assign team','टीम चुनें')} (${o.n})</h3>${pool.length?pool.map(w=>`<label class="wk" style="margin:0;color:var(--ink)"><input type="checkbox" class="as${o.id}" value="${w.id}">${esc(w.name)}<span class="mut">${w.phone}</span></label>`).join(''):`<p class="mut">${L('No free workers with this skill. Add workers first.','इस स्किल के खाली कारीगर नहीं हैं।')}</p>`}<button class="btn full" style="margin-top:8px" onclick="approve(${o.id})">${L('Approve & assign','मंज़ूर करें और टीम दें')}</button>`
+ :o.st==='approved'?`<p class="mut">${o.team.map(id=>D.workers.find(w=>w.id===id).name).join(', ')}</p><button class="btn sm" onclick="adv(${o.id},'progress')">${L('Start work','काम शुरू')}</button>`
+ :o.st==='progress'?`<p class="mut">${o.team.map(id=>D.workers.find(w=>w.id===id).name).join(', ')}</p><button class="btn sm ok" onclick="adv(${o.id},'done')">${L('Mark complete','पूरा करें')}</button>`:'<span class="badge">✔</span>'}</div>`}).join('')}
+function approve(id){const o=D.orders.find(x=>x.id===id),ids=[...document.querySelectorAll('.as'+id+':checked')].map(e=>+e.value);
+ if(!ids.length)return toast(L('Select at least one worker','कम से कम एक कारीगर चुनें'));
+ if(ids.length!==o.n&&!confirm(`${L('Customer asked for','ग्राहक ने माँगे')} ${o.n}, ${L('you picked','आपने चुने')} ${ids.length}. ${L('Continue?','जारी रखें?')}`))return;
+ o.team=ids;o.st='approved';ids.forEach(i=>D.workers.find(w=>w.id===i).free=0);save();render()}
+function adv(id,st){const o=D.orders.find(x=>x.id===id);o.st=st;if(st==='done')o.team.forEach(i=>D.workers.find(w=>w.id===i).free=1);save();render()}
+function aQuotes(){
+ if(S.oq){const q=D.quotes.find(x=>x.id===S.oq);return`<button class="btn sm alt" onclick="S.oq=null;render()">← ${L('Back','वापस')}</button><h2>${nm(sv(q.svc))} · ${q.n}×${q.days}d · ${q.city}</h2><p class="mut">${L('Listed price','लिस्ट प्राइस')}: ${inr(calc(q.svc,q.tier,q.n,q.days).tot)} · ${L('Budget','बजट')}: ${inr(q.budget)}</p>${chat(q,'a')}
+ ${q.st!=='accepted'?`<div class="card"><label>${L('Send custom offer (₹)','कस्टम ऑफ़र भेजें (₹)')}</label><div class="row"><input id="of" type="number" inputmode="numeric"><button class="btn sm" onclick="offer(${q.id})">${L('Send offer + pay link','ऑफ़र + पे लिंक भेजें')}</button></div></div>`:''}`}
+ return D.quotes.length?D.quotes.map(q=>`<div class="card" role="button" tabindex="0" onclick="S.oq=${q.id};render()"><div class="row sp"><h3>${sv(q.svc).i} ${nm(sv(q.svc))} · ${q.n} ${L('workers','कारीगर')}</h3><span class="badge ${q.st==='open'?'r':q.st==='offered'?'y':''}">${q.st}</span></div><div class="mut">${q.city} · ${L('budget','बजट')} ${inr(q.budget)} · ${L('listed','लिस्ट')} ${inr(calc(q.svc,q.tier,q.n,q.days).tot)}</div></div>`).join(''):`<div class="card mut">${L('No bargaining requests yet.','अभी कोई मोल-भाव अनुरोध नहीं।')}</div>`}
+function offer(id){const q=D.quotes.find(x=>x.id===id),v=+$('of').value;if(!v)return toast(L('Enter amount','राशि लिखें'));q.offer=v;q.st='offered';q.msgs.push({f:'a',t:`${L('Best rate for you','आपके लिए बेस्ट रेट')}: ${inr(v)}. Pay link: pay.thekedar.app/q${q.id}`});save();render()}
+function aRates(){return`<div class="card"><h3>${L('Base rate per worker / day (₹)','प्रति कारीगर/दिन बेस रेट (₹)')}</h3>${D.svc.map(s=>`<div class="row sp" style="margin-top:6px"><span>${s.i} ${nm(s)}</span><input style="width:110px" type="number" value="${s.rate}" onchange="sv('${s.id}').rate=+this.value;save();toast('${L('Rate updated','रेट अपडेट')}')"></div>`).join('')}</div>
+ <div class="card"><h3>${L('Package multipliers','पैकेज गुणक')}</h3>${D.tiers.map((t,i)=>`<div class="row sp" style="margin-top:6px"><span>${L(t.en,t.hi)}</span><input style="width:110px" type="number" step="0.05" value="${t.m}" onchange="D.tiers[${i}].m=+this.value;save()"></div>`).join('')}</div>
+ <div class="card"><h3>${L('Bulk discount rules','बल्क छूट नियम')}</h3>${D.disc.map((d,i)=>`<div class="row" style="margin-top:6px"><span>${L('Workers ≥','कारीगर ≥')}</span><input style="width:80px" type="number" value="${d.min}" onchange="D.disc[${i}].min=+this.value;save()"><span>→</span><input style="width:80px" type="number" value="${d.pct}" onchange="D.disc[${i}].pct=+this.value;save()"><span>% ${L('off','छूट')}</span><button class="btn sm alt" onclick="D.disc.splice(${i},1);save();render()">✕</button></div>`).join('')}<button class="btn sm" style="margin-top:10px" onclick="D.disc.push({min:12,pct:25});save();render()">+ ${L('Add rule','नियम जोड़ें')}</button></div>
+ <button class="btn alt full" onclick="if(confirm('Reset all demo data?')){D=seed();save();render()}">${L('Reset demo data','डेमो डेटा रीसेट')}</button>`}
+function aWorkers(){return`<div class="card"><h3>${L('Add worker (private pool)','कारीगर जोड़ें (निजी पूल)')}</h3><input id="wn" placeholder="${L('Name','नाम')}" style="margin-top:8px"><select id="ws" style="margin-top:8px">${D.svc.map(s=>`<option value="${s.id}">${nm(s)}</option>`).join('')}</select><input id="wp" placeholder="${L('Phone','फ़ोन')}" inputmode="tel" style="margin-top:8px"><button class="btn full" style="margin-top:8px" onclick="addW()">${L('Save worker','कारीगर सेव करें')}</button></div>
+ <div class="card">${D.workers.map(w=>`<div class="wk"><div style="flex:1"><b>${esc(w.name)}</b><div class="mut">${nm(sv(w.skill))} · ${esc(w.phone)}</div></div><button class="btn sm ${w.free?'ok':'alt'}" onclick="D.workers.find(x=>x.id===${w.id}).free^=1;save();render()">${w.free?L('Available','खाली'):L('Busy','व्यस्त')}</button></div>`).join('')}</div>`}
+function addW(){const n=$('wn').value.trim();if(!n)return toast(L('Enter name','नाम लिखें'));D.workers.push({id:D.nid++,name:n,skill:$('ws').value,phone:$('wp').value.trim()||'—',free:1});save();render()}
+function aSet(){return`<div class="card"><h3>📱 ${L('WhatsApp alerts & login','WhatsApp अलर्ट और लॉगिन')}</h3><p class="mut">${L('New bookings and bargain requests go to this number.','नई बुकिंग और मोल-भाव इस नंबर पर जाएँगे।')}</p><label>${L('WhatsApp number (with country code)','WhatsApp नंबर (देश कोड के साथ)')}</label><input id="aw" inputmode="tel" placeholder="919876543210" value="${esc(D.admin.wa)}"><label>${L('New admin password','नया एडमिन पासवर्ड')}</label><input id="ap" type="password" placeholder="${L('leave blank to keep current','खाली छोड़ें तो वही रहेगा')}"><button class="btn full" style="margin-top:12px" onclick="saveSet()">${L('Save','सेव करें')}</button></div>`}
+function saveSet(){const w=$('aw').value.replace(/\D/g,''),p=$('ap').value;if(w.length<10)return toast(L('Enter a valid number','सही नंबर लिखें'));if(p&&p.length<6)return toast(L('Password: min 6 characters','पासवर्ड: कम से कम 6 अक्षर'));D.admin.wa=w;if(p)D.admin.pw=p;save();render();toast(L('Saved','सेव हो गया'))}
+function aCities(){return`<div class="card">${D.cities.map((c,i)=>`<div class="wk"><b style="flex:1">${c.n}</b><button class="btn sm ${c.on?'ok':'alt'}" onclick="D.cities[${i}].on^=1;save();render()">${c.on?L('Enabled','चालू'):L('Disabled','बंद')}</button></div>`).join('')}<div class="row" style="margin-top:10px"><input id="nc" placeholder="${L('New city','नया शहर')}"><button class="btn sm" onclick="const v=$('nc').value.trim();if(v){D.cities.push({n:v,on:1});save();render()}">+</button></div></div>
+ <h2>${L('Order counts by city','शहर के अनुसार ऑर्डर')}</h2><div class="card">${D.cities.map(c=>{const os=D.orders.filter(o=>o.city===c.n);return`<div class="row sp"><span>${c.n}</span><span class="mut">${os.filter(o=>o.st==='pending').length} ${L('pending','पेंडिंग')} · ${os.filter(o=>o.st==='approved'||o.st==='progress').length} ${L('ongoing','जारी')} · ${os.filter(o=>o.st==='done').length} ${L('done','पूरे')}</span></div>`}).join('')}</div>`}
+render();
+</script></body></html>
